@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>About | Alexander Krebs</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="page-wrapper">
+      <header class="page-header">
+        <div class="brand">ALEXANDER KREBS</div>
+        <nav class="nav-links">
+          <a class="nav-link" href="index.html">RESUME</a>
+          <a class="nav-link active" href="about.html">ABOUT</a>
+        </nav>
+      </header>
+
+      <main>
+        <section class="section-card">
+          <div class="prompt-row">
+            <span class="terminal-prompt">alex@vault:~$</span>
+            <span class="terminal-command">cat about.txt</span>
+          </div>
+          <div class="profile-section">
+            <div>
+              <div class="profile-card">
+                <h3>Who I am</h3>
+                <p>
+                  I combine technical depth in GCP infrastructure with a systems-first mindset for building secure, scalable platforms. I enjoy designing permissioned architecture, enabling autonomous analytics teams, and bringing retro-inspired execution discipline to modern AI workflows.
+                </p>
+              </div>
+
+              <div class="profile-card" style="margin-top: 24px;">
+                <h3>What I bring</h3>
+                <ul>
+                  <li>Platform governance and secure IAM design</li>
+                  <li>Airflow/Astronomer orchestration at scale</li>
+                  <li>Infrastructure as code with Terraform</li>
+                  <li>Agent-enabled workflows with Claude Code</li>
+                  <li>Reliable data delivery and operational observability</li>
+                </ul>
+              </div>
+
+              <div class="profile-card" style="margin-top: 24px;">
+                <h3>Hobbies</h3>
+                <p>When I'm not working, I enjoy snowboarding, playing golf, riding my bike, and taking my dog Luna for a walk.</p>
+              </div>
+            </div>
+
+            <div class="slideshow">
+              <div class="slide-frame">
+                <button class="slide-button prev" type="button" aria-label="Previous image">‹</button>
+                <img id="mainSlide" src="IMG_2591.jpg" alt="Alexander snowboarding" />
+                <button class="slide-button next" type="button" aria-label="Next image">›</button>
+              </div>
+
+              <div class="slide-thumbs">
+                <button class="thumb active" type="button" data-src="IMG_2591.jpg" data-alt="Alexander snowboarding">
+                  <img src="IMG_2591.jpg" alt="Snowboarding thumbnail" />
+                </button>
+                <button class="thumb" type="button" data-src="IMG_3259.jpg" data-alt="Alexander playing golf">
+                  <img src="IMG_3259.jpg" alt="Golf thumbnail" />
+                </button>
+                <button class="thumb" type="button" data-src="IMG_3432.jpg" data-alt="Alexander riding a bike">
+                  <img src="IMG_3432.jpg" alt="Biking thumbnail" />
+                </button>
+                <button class="thumb" type="button" data-src="IMG_3892.jpg" data-alt="Alexander with Luna">
+                  <img src="IMG_3892.jpg" alt="Dog Luna thumbnail" />
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <div class="lightbox" id="lightbox" aria-hidden="true">
+        <div class="lightbox-backdrop"></div>
+        <div class="lightbox-content">
+          <button class="lightbox-close" type="button" aria-label="Close preview">×</button>
+          <img id="lightboxImage" src="IMG_2591.jpg" alt="Alexander snowboarding" />
+        </div>
+      </div>
+
+      <div class="lightbox" id="lightbox" aria-hidden="true">
+        <div class="lightbox-backdrop"></div>
+        <div class="lightbox-content">
+          <button class="lightbox-close" type="button" aria-label="Close preview">×</button>
+          <img id="lightboxImage" src="IMG_2591.jpg" alt="Alexander snowboarding" />
+        </div>
+      </div>
+
+      <footer class="footer">
+        <p>Retro terminal-style site for resume hosting and candidate introduction.</p>
+      </footer>
+    </div>
+
+    <script>
+      const slides = [
+        { src: 'IMG_2591.jpg', alt: 'Alexander snowboarding' },
+        { src: 'IMG_3259.jpg', alt: 'Alexander playing golf' },
+        { src: 'IMG_3432.jpg', alt: 'Alexander riding a bike' },
+        { src: 'IMG_3892.jpg', alt: 'Alexander with Luna' }
+      ];
+      let activeIndex = 0;
+
+      const mainSlide = document.getElementById('mainSlide');
+      const lightbox = document.getElementById('lightbox');
+      const lightboxImage = document.getElementById('lightboxImage');
+      const thumbs = document.querySelectorAll('.thumb');
+
+      function updateSlide(index) {
+        activeIndex = (index + slides.length) % slides.length;
+        const slide = slides[activeIndex];
+        mainSlide.src = slide.src;
+        mainSlide.alt = slide.alt;
+        thumbs.forEach((thumb, idx) => {
+          thumb.classList.toggle('active', idx === activeIndex);
+        });
+      }
+
+      document.querySelector('.slide-button.prev').addEventListener('click', () => {
+        updateSlide(activeIndex - 1);
+      });
+
+      document.querySelector('.slide-button.next').addEventListener('click', () => {
+        updateSlide(activeIndex + 1);
+      });
+
+      thumbs.forEach((thumb, idx) => {
+        thumb.addEventListener('click', () => updateSlide(idx));
+      });
+
+      mainSlide.addEventListener('click', () => {
+        const slide = slides[activeIndex];
+        lightboxImage.src = slide.src;
+        lightboxImage.alt = slide.alt;
+        lightbox.setAttribute('aria-hidden', 'false');
+        lightbox.classList.add('open');
+      });
+
+      document.querySelector('.lightbox-close').addEventListener('click', () => {
+        lightbox.setAttribute('aria-hidden', 'true');
+        lightbox.classList.remove('open');
+      });
+
+      document.querySelector('.lightbox-backdrop').addEventListener('click', () => {
+        lightbox.setAttribute('aria-hidden', 'true');
+        lightbox.classList.remove('open');
+      });
+    </script>
+  </body>
+</html>
